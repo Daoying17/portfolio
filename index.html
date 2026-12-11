@@ -1,0 +1,620 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent 产品实习生作品集 | 中国传媒大学 · 大数据管理与应用</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <!-- 顶部吸顶导航 -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>【你的姓名】 · AI Agent 产品作品集</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#competitor" class="nav-link">竞品分析</a>
+        <a href="#prd-arch" class="nav-link">PRD 与架构</a>
+        <a href="#demo" class="nav-link">交互式 Demo</a>
+        <a href="#eval" class="nav-link">评测与 Badcase</a>
+        <a href="#edurag" class="nav-link">校园智答 RAG</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero 首屏 -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="badge badge-primary">中国传媒大学 · 大数据管理与应用</span>
+          <span class="badge badge-success">求职意向：Agent 产品实习生</span>
+        </div>
+        <h1>既懂产品场景闭环，<br />也能动手搭建与评测 Multi-Agent</h1>
+        <p class="hero-desc">
+          本作品集围绕 <strong>「途智 AI」企业级多 Agent 旅行智能客服</strong>（MCP + A2A 架构与效果评测专项）与
+          <strong>「校园智答」垂直 RAG 知识库助手</strong>，完整展示从竞品拆解、PRD 设计、协议选型到 Badcase 归因优化的端到端思考。
+        </p>
+        <div class="hero-actions">
+          <a href="#demo" class="btn btn-primary">体验多 Agent 路由模拟 Demo →</a>
+          <a href="#eval" class="btn btn-outline">查看评测与 Badcase 看板</a>
+        </div>
+      </div>
+
+      <aside class="hero-stats-card">
+        <div class="hero-stats-title">核心能力与项目亮点速览</div>
+        <div class="stat-row">
+          <div class="stat-num">3 + 1</div>
+          <div class="stat-info">
+            <strong>MCP + A2A 分域多智能体架构</strong>
+            <span>天气 / 票务 / 行程三大垂直子 Agent + AIAgentRouter 智能路由</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">4 维</div>
+          <div class="stat-info">
+            <strong>黄金评测集与 Badcase 闭环</strong>
+            <span>覆盖路由准确率、工具成功率、忠实度与 P90 延迟量化追踪</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">3 天</div>
+          <div class="stat-info">
+            <strong>AI 编程极速跑通全栈 RAG MVP</strong>
+            <span>借助 Claude Code / Trae 完成检索链路与溯源交互验证</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 模块一：竞品分析 -->
+  <section class="section" id="competitor">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">MODULE 01 · COMPETITIVE ANALYSIS</div>
+          <h2 class="section-title">旅行 AI 竞品分析：为什么需要多 Agent 协同？</h2>
+          <p class="section-subtitle">
+            对标主流 OTA 平台智能助手与通用大模型，拆解「天气 + 票务 + 行程」跨场景复合提问下的真实体验断层，明确「途智 AI」的产品定位。
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>携程问道（OTA 头部）</th>
+              <th>飞猪问一问（OTA 多智能体）</th>
+              <th>通用大模型（ChatGPT/Kimi）</th>
+              <th class="col-highlight">途智 AI（本项目设计）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>核心定位</strong></td>
+              <td>机酒榜单推荐 + 站内预订导流</td>
+              <td>多助手分工的旅行攻略与比价</td>
+              <td>泛化知识问答与开放式攻略</td>
+              <td class="col-highlight"><strong>面向智能客服与行前规划的多 Agent 精准执行系统</strong></td>
+            </tr>
+            <tr>
+              <td><strong>实时数据接入</strong></td>
+              <td>强（自有实时机酒库存）</td>
+              <td>强（飞猪生态商品库）</td>
+              <td>弱（依赖联网搜索，易出现过时/幻觉价格）</td>
+              <td class="col-highlight"><strong>MCP 标准化封装和风天气 API + 票务/行程服务，即插即用</strong></td>
+            </tr>
+            <tr>
+              <td><strong>多意图处理能力</strong></td>
+              <td>中等，偏单次推荐卡片展示</td>
+              <td>较强，但复杂追问偶发上下文丢失</td>
+              <td>单 Prompt 易遗漏子任务，格式不稳定</td>
+              <td class="col-highlight"><strong>A2A 智能路由拆解复合意图，支持串行/并行协同</strong></td>
+            </tr>
+            <tr>
+              <td><strong>私有知识与溯源</strong></td>
+              <td>强（站内点评/攻略数据）</td>
+              <td>强（站内商家与评价）</td>
+              <td>弱（缺乏垂直退改签规则库）</td>
+              <td class="col-highlight"><strong>Milvus 向量库 RAG + 实时 Function Call 双通道融合</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3" style="margin-top: 20px;">
+        <div class="card insight-card">
+          <h3>痛点 1：复合意图漏答</h3>
+          <p>用户常在一句话里同时问“天气穿衣 + 高铁票务 + 3日行程”，传统单 Agent 挂载过多工具后易发生工具误选或漏调。</p>
+        </div>
+        <div class="card insight-card">
+          <h3>痛点 2：工具耦合度高</h3>
+          <p>硬编码 Function Call 导致换模型或新增业务接口改造成本大；通过 MCP 协议解耦后，天气/票务/行程能力可独立复用。</p>
+        </div>
+        <div class="card insight-card">
+          <h3>痛点 3：异常无优雅兜底</h3>
+          <p>出发日期缺失或第三方 API 超时时，普通助手容易“一本正经胡编数据”；需在 PRD 层明确反问澄清与降级兜底规则。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块二：核心 PRD 与 MCP/A2A 架构 -->
+  <section class="section section-alt" id="prd-arch">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">MODULE 02 · PRD & SYSTEM ARCHITECTURE</div>
+          <h2 class="section-title">「途智 AI」核心 PRD 精华与 MCP + A2A 架构设计</h2>
+          <p class="section-subtitle">
+            从产品经理视角定义系统边界：不仅讲清楚「怎么连」，更讲清楚「为什么这么拆」以及「出错时怎么兜底」。
+          </p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-arch">系统分层架构图（MCP + A2A）</button>
+        <button class="tab-btn" data-tab="tab-boundary">三大子 Agent 职责与工具边界</button>
+        <button class="tab-btn" data-tab="tab-fallback">多轮对话状态与异常兜底 PRD</button>
+      </div>
+
+      <!-- Tab 1: 原生 SVG 架构图 -->
+      <div class="tab-panel active" id="tab-arch">
+        <div class="arch-box">
+          <svg viewBox="0 0 920 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="途智 AI MCP + A2A 多智能体分层架构图">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B6CB0" />
+              </marker>
+            </defs>
+            <!-- 层背景 -->
+            <rect x="16" y="14" width="888" height="68" rx="10" fill="#F1F5F9" stroke="#CBD5E1" />
+            <text x="32" y="36" font-size="12" font-weight="700" fill="#64748B">1. 对话服务入口层</text>
+            <rect x="210" y="24" width="500" height="46" rx="8" fill="#1E3A5F" />
+            <text x="460" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">用户自然语言提问 / 多轮对话服务接口（FastAPI / 对话封装）</text>
+            <text x="460" y="62" text-anchor="middle" font-size="11" fill="#CBD5E1">会话记忆管理 · 参数校验（Pydantic）· 流式响应与异常兜底</text>
+
+            <!-- 路由层 -->
+            <rect x="16" y="102" width="888" height="76" rx="10" fill="#EBF4FF" stroke="#93C5FD" />
+            <text x="32" y="124" font-size="12" font-weight="700" fill="#1E3A5F">2. A2A 编排路由层</text>
+            <rect x="210" y="114" width="500" height="52" rx="8" fill="#2B6CB0" />
+            <text x="460" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">AIAgentRouter 智能路由 &amp; AgentNetwork（python_a2a）</text>
+            <text x="460" y="155" text-anchor="middle" font-size="11" fill="#EBF4FF">基于 AgentCard / AgentSkill 识别单/多意图 · 串行或并行任务编排（Task State）</text>
+
+            <!-- 垂直子 Agent 层 -->
+            <rect x="16" y="198" width="888" height="94" rx="10" fill="#FFFFFF" stroke="#CBD5E1" />
+            <text x="32" y="220" font-size="12" font-weight="700" fill="#64748B">3. 垂直业务 Agent 层</text>
+
+            <rect x="180" y="216" width="210" height="62" rx="8" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.5" />
+            <text x="285" y="242" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A5F">天气业务 Agent</text>
+            <text x="285" y="262" text-anchor="middle" font-size="11" fill="#4A5568">实时/未来天气 · 穿衣与出行建议</text>
+
+            <rect x="415" y="216" width="210" height="62" rx="8" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.5" />
+            <text x="520" y="242" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A5F">票务业务 Agent</text>
+            <text x="520" y="262" text-anchor="middle" font-size="11" fill="#4A5568">车次/航班查询 · 票务状态与规则</text>
+
+            <rect x="650" y="216" width="210" height="62" rx="8" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.5" />
+            <text x="755" y="242" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A5F">行程业务 Agent</text>
+            <text x="755" y="262" text-anchor="middle" font-size="11" fill="#4A5568">多日路线编排 · 景点攻略结合</text>
+
+            <!-- MCP & 数据底座层 -->
+            <rect x="16" y="312" width="888" height="104" rx="10" fill="#F0FDFA" stroke="#99F6E4" />
+            <text x="32" y="334" font-size="12" font-weight="700" fill="#0F766E">4. MCP 工具与数据底座</text>
+
+            <rect x="180" y="332" width="210" height="68" rx="8" fill="#FFFFFF" stroke="#0F766E" />
+            <text x="285" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E">天气 MCP Server</text>
+            <text x="285" y="374" text-anchor="middle" font-size="11" fill="#4A5568">和风天气 API + 格式化工具</text>
+            <text x="285" y="390" text-anchor="middle" font-size="10.5" fill="#64748B">stdio / SSE / Streamable</text>
+
+            <rect x="415" y="332" width="210" height="68" rx="8" fill="#FFFFFF" stroke="#0F766E" />
+            <text x="520" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E">票务 MCP Server</text>
+            <text x="520" y="374" text-anchor="middle" font-size="11" fill="#4A5568">业务数据库查询与票务接口</text>
+            <text x="520" y="390" text-anchor="middle" font-size="10.5" fill="#64748B">结构化参数校验</text>
+
+            <rect x="650" y="332" width="210" height="68" rx="8" fill="#FFFFFF" stroke="#0F766E" />
+            <text x="755" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E">行程 MCP Server + Milvus</text>
+            <text x="755" y="374" text-anchor="middle" font-size="11" fill="#4A5568">私有景点/攻略向量检索（RAG）</text>
+            <text x="755" y="390" text-anchor="middle" font-size="10.5" fill="#64748B">实时工具 + 知识库双通道</text>
+
+            <!-- 连接箭头 -->
+            <line x1="460" y1="70" x2="460" y2="112" stroke="#2B6CB0" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="360" y1="166" x2="285" y2="214" stroke="#2B6CB0" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="460" y1="166" x2="520" y2="214" stroke="#2B6CB0" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="560" y1="166" x2="755" y2="214" stroke="#2B6CB0" stroke-width="2" marker-end="url(#arrow)" />
+
+            <line x1="285" y1="278" x2="285" y2="330" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="520" y1="278" x2="520" y2="330" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="755" y1="278" x2="755" y2="330" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tab 2: 边界表 -->
+      <div class="tab-panel" id="tab-boundary">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>子 Agent 模块</th>
+                <th>AgentCard 技能边界（触发条件）</th>
+                <th>挂载 MCP Server / 数据源</th>
+                <th>必填参数（Pydantic 校验）</th>
+                <th>典型输出与协同关系</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>天气业务 Agent</strong></td>
+                <td>目的地实时/未来 7 天天气、降水概率、穿衣与出行预警</td>
+                <td>天气 MCP Server（和风天气 API + 格式化工具类）</td>
+                <td><code>city</code>（城市名）、<code>date_range</code>（默认今天）</td>
+                <td>输出结构化天气卡片，可作为「行程 Agent」安排室内/室外景点的前置条件</td>
+              </tr>
+              <tr>
+                <td><strong>票务业务 Agent</strong></td>
+                <td>高铁/机票班次查询、余票与耗时参考、退改签政策说明</td>
+                <td>票务 MCP Server（业务关系型数据库）</td>
+                <td><code>origin</code>（出发地）、<code>destination</code>（目的地）、<code>date</code></td>
+                <td>缺出发地或日期时主动反问澄清，禁止编造车次与价格</td>
+              </tr>
+              <tr>
+                <td><strong>行程业务 Agent</strong></td>
+                <td>1-7 日行程规划、景点串联、亲子/特种兵/休闲风格定制</td>
+                <td>行程 MCP Server + <strong>Milvus 向量库（RAG）</strong></td>
+                <td><code>destination</code>、<code>days</code>、<code>preference</code>（可选）</td>
+                <td>融合天气预警与高相关私有攻略，生成按天分时段可执行行程表</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: 异常兜底 PRD -->
+      <div class="tab-panel" id="tab-fallback">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:15.5px;color:var(--primary);margin-bottom:8px;">1. 槽位缺失 → 主动反问澄清</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);">
+              当用户仅说“帮我查去杭州的高铁票”但缺少<strong>出发地</strong>与<strong>出行日期</strong>时，Pydantic 校验拦截无效工具调用，返回友好澄清话术并给出快捷选项（如“明天 / 本周六”），避免模型胡乱假设。
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15.5px;color:var(--primary);margin-bottom:8px;">2. 复合多意图 → 任务拆解与串行汇总</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);">
+              当输入同时包含天气与票务/行程意图时，<code>AIAgentRouter</code> 拆分为多个 A2A Task，先拉取天气与票务事实数据，再交由行程 Agent 结合降水预警动态调整室内景点。
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15.5px;color:var(--primary);margin-bottom:8px;">3. 外部 API 超时 → 熔断降级兜底</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);">
+              和风天气 API 或票务查询超时（&gt;5s）或返回异常码时，捕获错误并明确告知“实时数据暂不可用”，同时基于历史季节特征给出保守建议，<strong>严禁伪造实时温度或余票数</strong>。
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15.5px;color:var(--primary);margin-bottom:8px;">4. 越界提问 → 礼貌拒答与能力引导</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);">
+              遇到非旅行域请求（如写代码、医疗诊断、情感咨询），路由层直接命中拒答策略，礼貌说明职责范围并引导至天气、票务或行程规划能力。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块三：网页内置交互式模拟 Demo -->
+  <section class="section" id="demo">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">MODULE 03 · INTERACTIVE SIMULATION DEMO</div>
+          <h2 class="section-title">「途智 AI」交互式多 Agent 路由模拟演示</h2>
+          <p class="section-subtitle">
+            无需配置本地后端环境！点击下方预设场景或输入关键词，实时观察左侧对话回复与右侧 <strong>A2A 路由 + MCP 工具调用轨迹</strong>。
+          </p>
+        </div>
+        <span class="badge badge-primary">纯前端交互模拟 · 直观呈现产品逻辑</span>
+      </div>
+
+      <div class="demo-shell">
+        <!-- 左侧对话窗 -->
+        <div class="demo-chat">
+          <div class="demo-topbar">
+            <span>途智 AI 旅行助手 · 对话窗口</span>
+            <span class="status-pill" id="demoStatus">待命中</span>
+          </div>
+          <div class="demo-presets">
+            <div class="demo-presets-label">点击一键体验 4 类核心产品场景：</div>
+            <div class="preset-list">
+              <button class="preset-btn" data-scenario="multi">① 复合多意图（天气+票务+穿衣）</button>
+              <button class="preset-btn" data-scenario="itinerary">② 行程规划（Milvus RAG）</button>
+              <button class="preset-btn" data-scenario="missing">③ 缺参反问兜底</button>
+              <button class="preset-btn" data-scenario="fallback">④ API 超时降级兜底</button>
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg msg-bot">
+              你好！我是 <strong>途智 AI</strong> 旅行智能客服。你可以点击上方 4 个典型测试场景，或在下方输入包含“天气 / 高铁票 / 行程”的问题，右侧会同步拆解 A2A 路由与 MCP 工具调用全过程。
+            </div>
+          </div>
+          <form class="chat-input-bar" id="chatForm">
+            <input type="text" id="chatInput" placeholder="试试输入：明天去上海天气怎么样，顺便查下高铁票" autocomplete="off" />
+            <button type="submit" class="btn btn-primary" style="padding: 8px 16px;">发送</button>
+          </form>
+        </div>
+
+        <!-- 右侧 Trace 追踪面板 -->
+        <div class="demo-trace">
+          <div class="demo-topbar">
+            <span>Agent Execution Trace（A2A + MCP 轨迹）</span>
+            <button type="button" id="resetDemoBtn" class="status-pill" style="border:none;cursor:pointer;">清空重置</button>
+          </div>
+          <div class="trace-body" id="traceBody">
+            <div class="trace-empty">
+              <strong style="color:var(--primary);margin-bottom:6px;">等待触发 Agent 执行链路</strong>
+              <span>点击左侧任意预设场景后，这里将分步可视化展示：<br />意图拆解 → A2A 路由分发 → MCP Server JSON 调用 → 结果聚合</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="card" style="margin-top:20px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <strong style="color:var(--primary);font-size:14.5px;">「途智 AI」FastAPI + SQLite + MCP/A2A 本地真实运行界面实拍</strong>
+          <span class="badge badge-success">真实后端实测截图 · 复合多意图全 PASS</span>
+        </div>
+        <img src="tuzhi_ai_live.png" alt="途智 AI 本地 FastAPI 真实运行截图" style="width:100%;border-radius:8px;border:1px solid var(--border);display:block;" />
+        <figcaption style="margin-top:10px;font-size:12.5px;color:var(--muted);">
+          对应源码目录：<code>projects/tuzhi-ai/</code>（支持 <code>python -m uvicorn app:app --port 8001</code> 一键启动演示，并支持配置 <code>.env</code> 无缝接入 DeepSeek 与和风天气真实 API）。
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 模块四：评测体系与 Badcase 看板 -->
+  <section class="section section-alt" id="eval">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">MODULE 04 · EVALUATION &amp; BADCASE ANALYSIS</div>
+          <h2 class="section-title">「途智 AI」4 维效果评测与 Badcase 归因看板</h2>
+          <p class="section-subtitle">
+            AI 产品的核心壁垒不是“能跑通”，而是“能量化评估并持续收敛 Badcase”。以下展示评测指标体系与典型问题迭代复盘。
+          </p>
+        </div>
+        <span class="badge badge-success">30 条黄金评测集自动化实测数据（V1 基线 vs V2 优化版）</span>
+      </div>
+
+      <!-- 4 维核心指标 -->
+      <div class="grid-4">
+        <div class="metric-card">
+          <div class="metric-name">意图路由准确率</div>
+          <div class="metric-values">
+            <span class="metric-after">96.7%</span>
+            <span class="metric-delta">+40.0%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-row">
+              <span class="bar-label">V1 基线</span>
+              <div class="bar-track"><div class="bar-fill-before" style="width: 56.7%;"></div></div>
+              <span>56.7%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">V2 优化</span>
+              <div class="bar-track"><div class="bar-fill-after" style="width: 96.7%;"></div></div>
+              <span>96.7%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-name">工具与拦截执行成功率</div>
+          <div class="metric-values">
+            <span class="metric-after">93.3%</span>
+            <span class="metric-delta">+43.3%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-row">
+              <span class="bar-label">V1 基线</span>
+              <div class="bar-track"><div class="bar-fill-before" style="width: 50%;"></div></div>
+              <span>50.0%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">V2 优化</span>
+              <div class="bar-track"><div class="bar-fill-after" style="width: 93.3%;"></div></div>
+              <span>93.3%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-name">回答事实忠实度</div>
+          <div class="metric-values">
+            <span class="metric-after">93.3%</span>
+            <span class="metric-delta">+23.3%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-row">
+              <span class="bar-label">V1 基线</span>
+              <div class="bar-track"><div class="bar-fill-before" style="width: 70%;"></div></div>
+              <span>70.0%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">V2 优化</span>
+              <div class="bar-track"><div class="bar-fill-after" style="width: 93.3%;"></div></div>
+              <span>93.3%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-name">本地编排校验 P90 延迟</div>
+          <div class="metric-values">
+            <span class="metric-after">28ms</span>
+            <span class="metric-delta">-96.7%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-row">
+              <span class="bar-label">V1 基线</span>
+              <div class="bar-track"><div class="bar-fill-before" style="width: 85%;"></div></div>
+              <span>850ms</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">V2 优化</span>
+              <div class="bar-track"><div class="bar-fill-after" style="width: 12%;"></div></div>
+              <span>28ms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badcase 筛选与归因 -->
+      <div class="filter-bar">
+        <div class="filter-pills" id="badcaseFilters">
+          <button class="filter-pill active" data-filter="all">全部典型 Badcase (4)</button>
+          <button class="filter-pill" data-filter="routing">路由误判</button>
+          <button class="filter-pill" data-filter="param">参数缺失/格式错</button>
+          <button class="filter-pill" data-filter="hallucination">幻觉与检索</button>
+        </div>
+        <a href="途智AI_黄金评测集与Badcase归因模板.csv" download class="btn btn-outline" style="padding:7px 14px;font-size:13px;">
+          下载可复用 CSV 评测模板
+        </a>
+      </div>
+
+      <div class="grid-2" id="badcaseGrid">
+        <div class="badcase-card" data-category="routing">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-primary">路由误判 · 复合意图漏分发</span>
+            <span style="font-size:12px;color:var(--muted);">Case #04</span>
+          </div>
+          <div class="badcase-query">用户提问：“明天去上海穿什么，顺便帮我查下北京到上海早上的高铁票”</div>
+          <div class="badcase-detail"><strong>根因定位：</strong>初版 <code>AgentCard</code> 技能描述重叠且路由仅支持单意图 Top-1 命中，只触发了天气 Agent，直接丢弃票务意图。</div>
+          <div class="badcase-detail"><strong>产品策略改动：</strong>重写三大子 Agent 的排他性技能描述 + 路由层引入多意图拆解与串行编排，最终两个子任务全部精准命中。</div>
+        </div>
+
+        <div class="badcase-card" data-category="param">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-primary">参数缺失 · 日期格式异常</span>
+            <span style="font-size:12px;color:var(--muted);">Case #11</span>
+          </div>
+          <div class="badcase-query">用户提问：“帮我查这周末去杭州的高铁票”</div>
+          <div class="badcase-detail"><strong>根因定位：</strong>模型将“这周末”直接传给票务 MCP Server，未转换为标准 <code>YYYY-MM-DD</code> 且未追问出发城市，导致接口报错。</div>
+          <div class="badcase-detail"><strong>产品策略改动：</strong>注入当前基准日期上下文 + 引入 Pydantic 强类型校验，缺参时自动触发反问话术而非直接调用报错。</div>
+        </div>
+
+        <div class="badcase-card" data-category="hallucination">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-primary">幻觉问题 · API 超时编造数据</span>
+            <span style="font-size:12px;color:var(--muted);">Case #19</span>
+          </div>
+          <div class="badcase-query">用户提问：“后天拉萨实时气温和紫外线指数是多少？”（模拟和风 API 超时）</div>
+          <div class="badcase-detail"><strong>根因定位：</strong>工具调用失败返回空值后，大模型未受约束，凭训练记忆“编造”了具体温度数字，严重损害客服可信度。</div>
+          <div class="badcase-detail"><strong>产品策略改动：</strong>在 System Prompt 与反思节点加入严格忠实度约束：工具返回异常必须如实声明并降级为季节参考建议。</div>
+        </div>
+
+        <div class="badcase-card" data-category="hallucination">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-primary">检索偏差 · 天气与行程脱节</span>
+            <span style="font-size:12px;color:var(--muted);">Case #27</span>
+          </div>
+          <div class="badcase-query">用户提问：“下周三青岛大雨，帮我重新排一下当天的行程”</div>
+          <div class="badcase-detail"><strong>根因定位：</strong>Milvus 向量检索仅按“青岛热门景点”召回，仍推荐了大量海边露天景点，未结合天气约束做重排。</div>
+          <div class="badcase-detail"><strong>产品策略改动：</strong>将天气预警标签注入行程查询 Query（Query Rewrite），优先召回博物馆/室内展馆类攻略，可用率大幅提升。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块五：校园智答 RAG 复盘 -->
+  <section class="section" id="edurag">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">MODULE 05 · VERTICAL RAG &amp; AI CODING MVP</div>
+          <h2 class="section-title">「校园智答」RAG 知识库拆解与 AI 编程 3 天 MVP 复盘</h2>
+          <p class="section-subtitle">
+            展示 AI 产品经理的“极速验证力”：不依赖研发排期，借助 Claude Code / Trae 快速将垂直场景想法落地为可体验全栈原型。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- 左侧：痛点与交互对比 -->
+        <div class="card">
+          <h3 style="font-size:16.5px;color:var(--primary);margin-bottom:8px;">核心交互升级：从“盲猜回答”到“段落级引用溯源”</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">
+            高校教务规定、选课学分与保研细则分散在几十份 PDF/通知公告中。通用大模型容易混淆往年政策，因此核心交互重点解决<strong>可信溯源</strong>与<strong>多轮追问</strong>。
+          </p>
+
+          <div class="rag-compare">
+            <div class="rag-box rag-box-bad">
+              <strong style="color:var(--danger);display:block;margin-bottom:6px;">✕ 优化前（普通问答）</strong>
+              <p style="color:#7F1D1D;">“一般需要修满专业选修学分并且绩点达到 3.5 以上才能申请，具体请咨询学院教务老师。”</p>
+              <p style="margin-top:8px;font-size:12px;color:#991B1B;">痛点：无文件依据、易混用过时规则、无法核实。</p>
+            </div>
+            <div class="rag-box rag-box-good">
+              <strong style="color:var(--success);display:block;margin-bottom:6px;">✓ 优化后（校园智答 RAG）</strong>
+              <p style="color:#134E4A;">“根据《2026版经管学院本科培养方案》第 4.2 条，大数据管理与应用专业需修满专业方向课 XX 学分且无挂科记录。”</p>
+              <span class="rag-cite">引用来源：2026培养方案.pdf · P12</span>
+              <span class="rag-cite">推荐追问：如何查询已修学分？</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：3 天 AI 编程 MVP 复盘 -->
+        <div class="card">
+          <h3 style="font-size:16.5px;color:var(--primary);margin-bottom:14px;">AI 编程（Claude Code / Trae）3 天极速落地复盘</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <h4>Day 1 · 需求拆解与技术文档生成</h4>
+              <p>梳理高校教务高频 Top 20 提问，借助 AI 编程工具生成架构与接口设计文档，明确文档解析、向量检索与前端展示边界。</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Day 2 · 依赖组件连接与 RAG 核心链路跑通</h4>
+              <p>配置开发环境并连接向量库与大模型 API，完成文档切块（Chunking）、Embedding 入库与后端检索问答接口开发。</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Day 3 · 前端交互生成与分块策略调优</h4>
+              <p>生成简洁问答前端页面并加入引用高亮；针对长表格/条款切片割裂问题，调整分块重叠度（Overlap），完成全栈可演示 Demo。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="card" style="margin-top:20px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <strong style="color:var(--primary);font-size:14.5px;">「校园智答」垂直 RAG 知识库问答助手真实运行界面实拍</strong>
+          <span class="badge badge-success">真实后端实测截图 · 段落级溯源 + Top-3 召回</span>
+        </div>
+        <img src="campus_rag_live.png" alt="校园智答 RAG 本地 FastAPI 真实运行截图" style="width:100%;border-radius:8px;border:1px solid var(--border);display:block;" />
+        <figcaption style="margin-top:10px;font-size:12.5px;color:var(--muted);">
+          对应源码目录：<code>projects/campus-rag/</code>（支持 <code>python -m uvicorn app:app --port 8002</code> 一键启动演示，展示文档切块、余弦向量 Top-3 召回与低相似度拒答兜底）。
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 底部联系方式 -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h3>感谢浏览！期待加入团队共创优秀 AI Agent 产品</h3>
+        <p>【你的姓名】 · 中国传媒大学 经济与管理学院 25级 大数据管理与应用 | 手机：150-2213-4758 | 微信：jay77697 | 邮箱：1664245145@qq.com</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top" class="btn btn-outline">回到顶部 ↑</a>
+        <a href="https://github.com/Daoying17" target="_blank" rel="noopener" class="btn btn-outline">GitHub 主页 (@Daoying17)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
